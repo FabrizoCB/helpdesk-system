@@ -29,3 +29,12 @@ export const login = async (req, res) => {
         });
     }
 };
+
+export const perfil = async (req, res) => {
+    try {
+        const usuario = await authService.obtenerPerfil(req.usuario.id);
+        return res.status(200).json({ data: usuario });
+    } catch (error) {
+        return res.status(404).json({ mensaje: error.message });
+    }
+};

@@ -57,3 +57,13 @@ export const loginUsuario = async ({ email, password }) => {
         },
     };
 };
+
+export const obtenerPerfil = async (id) => {
+    const usuario = await prisma.user.findUnique({ 
+        where: { id },
+        select: { id:true, nombre:true, email:true, role:true, createdAt:true},
+    });
+
+    if(!usuario) throw new Error('Usuario no encontrado');
+    return usuario;
+};
