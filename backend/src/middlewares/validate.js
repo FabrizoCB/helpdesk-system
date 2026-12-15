@@ -1,5 +1,5 @@
-export const validate = (schema) => (req, res, next) => {
-    const resultado = schema.safeParse(req.body);
+export const validate = (schema, source = 'body') => (req, res, next) => {
+    const resultado = schema.safeParse(req[source]);
 
     if (!resultado.success) {
         return res.status(400).json({
@@ -11,6 +11,6 @@ export const validate = (schema) => (req, res, next) => {
         });
     }
 
-    req.body = resultado.data;
+    req[source] = resultado.data;
     next();
 };
